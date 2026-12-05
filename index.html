@@ -5,7 +5,7 @@
 <style>body{font-family:sans-serif;margin:24px;background:#0b1026;color:#e8ecf8}a.btn{display:block;min-height:72px;line-height:72px;text-align:center;margin:16px 0;border:2px solid #37c8d9;border-radius:12px;color:#e8ecf8;text-decoration:none;font-size:18px}small{word-break:break-all;color:#9aa3c0}</style>
 </head>
 <body>
-<p>中継テスト: 1秒後に自動で移動を試します</p>
+<p>中継テスト: 30秒後に自動で移動を試します（ボタンはすぐ押せます）</p>
 <a class="btn" id="hatch" href="#">hatch:// で開く</a>
 <a class="btn" id="muse" href="#">muse.ai のリンクで開く</a>
 <a class="btn" id="amazon" href="https://www.amazon.co.jp/">Amazon を開く</a>
@@ -16,6 +16,6 @@ var id = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-
 document.getElementById('hatch').href = 'hatch://thread/' + id;
 document.getElementById('muse').href = 'https://muse.ai/thread/' + id;
 document.getElementById('ua').textContent = navigator.userAgent;
-setTimeout(function(){ location.replace('hatch://thread/' + id); }, 1000);
+var n=30;var c=document.createElement("p");document.body.appendChild(c);var iv=setInterval(function(){c.textContent="自動で移動まで あと"+n+"秒";n--;if(n<0){clearInterval(iv);location.replace("hatch://thread/"+id);}},1000);
 </script>
 </body></html>
