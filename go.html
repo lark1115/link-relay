@@ -5,14 +5,15 @@
 <style>body{font-family:sans-serif;margin:24px;background:#0b1026;color:#e8ecf8}a.btn{display:block;min-height:72px;line-height:72px;text-align:center;margin:16px 0;border:2px solid #37c8d9;border-radius:12px;color:#e8ecf8;text-decoration:none;font-size:18px}small{word-break:break-all;color:#9aa3c0}</style>
 </head>
 <body>
-<p>Safari 側のページ。自動でチャットへ移動します</p>
+<p>Safari 側のページ。ボタンを押してチャットへ移動します</p>
+<a class="btn" id="univ" href="#">チャットを開く（ユニバーサルリンク）</a>
 <a class="btn" id="hatch" href="#">hatch:// でチャットを開く</a>
 <small id="ua"></small>
 <script>
 var t = new URLSearchParams(location.search).get('t');
 var id = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(t||'') ? t : 'fe0667eb-db0b-493d-bbba-3bde9dfc587c';
+document.getElementById('univ').href = 'https://muse.ai/thread/' + id;
 document.getElementById('hatch').href = 'hatch://thread/' + id;
 document.getElementById('ua').textContent = navigator.userAgent;
-setTimeout(function(){ location.replace('hatch://thread/' + id); }, 600);
 </script>
 </body></html>
