@@ -12,7 +12,7 @@
 <small id="ua"></small>
 <script>
 var t = new URLSearchParams(location.search).get('t');
-var id = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(t||'') ? t : '375aea25-f695-48f5-8b4a-3b4df057025b';
+var id = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(t||'') ? t : 'fe0667eb-db0b-493d-bbba-3bde9dfc587c';
 document.getElementById('hatch').href = 'hatch://thread/' + id;
 document.getElementById('muse').href = 'https://muse.ai/thread/' + id;
 document.getElementById('ua').textContent = navigator.userAgent;
