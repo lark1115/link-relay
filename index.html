@@ -3,25 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>中継ページ</title>
+<title>Muse チャットへの中継ページ</title>
 <style>
-  body { font-family: sans-serif; margin: 2em 1.2em; line-height: 1.7; }
-  a.btn { display: inline-block; padding: 1em 2em; background: #2563eb; color: #fff;
-          border-radius: 12px; text-decoration: none; font-size: 1.1em; }
-  .ua { color: #666; font-size: 0.8em; word-break: break-all; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    margin: 0; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: #0b1220; color: #e5e9f0;
+  }
+  main { max-width: 30em; padding: 2.5em 1.5em; text-align: center; }
+  h1 { font-size: 1.35em; margin: 0 0 0.8em; }
+  p { line-height: 1.8; margin: 0.6em 0; }
+  .desc { color: #aab4c4; font-size: 0.95em; }
+  #msg { margin-top: 1.6em; font-size: 1.05em; }
+  a.btn {
+    display: inline-block; margin-top: 1.2em; padding: 1em 2.4em;
+    background: #2563eb; color: #fff; border-radius: 12px;
+    text-decoration: none; font-size: 1.1em;
+  }
+  .note { margin-top: 2.2em; color: #6b7688; font-size: 0.8em; line-height: 1.7; }
 </style>
 </head>
 <body>
-<p>中継ページ</p>
-<p id="msg">開いています…</p>
-<p id="btnwrap" hidden><a class="btn" id="btn" href="#">チャットを開く</a></p>
-<p class="ua">User-Agent: <span id="ua"></span></p>
+<main>
+  <h1>Muse チャットへの中継ページ</h1>
+  <p class="desc">このページは、指定されたチャットを Muse アプリで開くための中継ページです。受け取ったチャット ID を使って、アプリの該当チャットへ移動します。</p>
+  <p id="msg">開いています…</p>
+  <p id="btnwrap" hidden><a class="btn" id="btn" href="#">チャットを開く</a></p>
+  <p class="note">チャット ID は移動のためだけに使い、このページに保存はしません。</p>
+</main>
 <script>
-  document.getElementById('ua').textContent = navigator.userAgent;
   var t = new URLSearchParams(location.search).get('t') || '';
   var ok = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t);
   if (!ok) {
-    document.getElementById('msg').textContent = '対象が指定されていません';
+    document.getElementById('msg').textContent = '対象のチャットが指定されていません';
   } else {
     var url = 'hatch://thread/' + t;
     var btn = document.getElementById('btn');
