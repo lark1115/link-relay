@@ -1,23 +1,34 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>中継テスト</title>
-<style>body{font-family:sans-serif;margin:24px;background:#0b1026;color:#e8ecf8}a.btn{display:block;min-height:72px;line-height:72px;text-align:center;margin:16px 0;border:2px solid #37c8d9;border-radius:12px;color:#e8ecf8;text-decoration:none;font-size:18px}small{word-break:break-all;color:#9aa3c0}</style>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中継ページ</title>
+<style>
+  body { font-family: sans-serif; margin: 2em 1.2em; line-height: 1.7; }
+  a.btn { display: inline-block; padding: 1em 2em; background: #2563eb; color: #fff;
+          border-radius: 12px; text-decoration: none; font-size: 1.1em; }
+  .ua { color: #666; font-size: 0.8em; word-break: break-all; }
+</style>
 </head>
 <body>
-<p>中継テスト: 開いた瞬間に移動します（ボタンは手動用）</p>
-<a class="btn" id="safari" href="#">Safari で開く（デフォルトブラウザ）</a>
-<a class="btn" id="hatch" href="#">hatch:// で開く</a>
-<a class="btn" id="muse" href="#">muse.ai のリンクで開く</a>
-<a class="btn" id="amazon" href="https://www.amazon.co.jp/">Amazon を開く</a>
-<small id="ua"></small>
+<p>中継ページ</p>
+<p id="msg">開いています…</p>
+<p id="btnwrap" hidden><a class="btn" id="btn" href="#">チャットを開く</a></p>
+<p class="ua">User-Agent: <span id="ua"></span></p>
 <script>
-var t = new URLSearchParams(location.search).get('t');
-var id = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(t||'') ? t : 'fe0667eb-db0b-493d-bbba-3bde9dfc587c';
-document.getElementById('safari').href = 'x-safari-https://lark1115.github.io/link-relay/go2.html?t=' + id;
-document.getElementById('hatch').href = 'hatch://thread/' + id;
-document.getElementById('muse').href = 'https://muse.ai/thread/' + id;
-document.getElementById('ua').textContent = navigator.userAgent;
-setTimeout(function(){location.replace("hatch://thread/"+id);},600);
+  document.getElementById('ua').textContent = navigator.userAgent;
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var ok = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t);
+  if (!ok) {
+    document.getElementById('msg').textContent = '対象が指定されていません';
+  } else {
+    var url = 'hatch://thread/' + t;
+    var btn = document.getElementById('btn');
+    btn.href = url;
+    document.getElementById('btnwrap').hidden = false;
+    setTimeout(function () { location.replace(url); }, 600);
+  }
 </script>
-</body></html>
+</body>
+</html>
