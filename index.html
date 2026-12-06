@@ -28,23 +28,25 @@
 <body>
 <main>
   <h1>Muse チャットへの中継ページ</h1>
-  <p class="desc">このページは、指定されたチャットを Muse アプリで開くための中継ページです。受け取ったチャット ID を使って、アプリの該当チャットへ移動します。</p>
+  <p class="desc">このページは、指定されたチャットを Muse アプリで開くための中継ページです。受け取ったチャット ID を使って、アプリの該当チャットへ移動します。指定がない時はメインチャットを開きます。</p>
   <p id="msg">開いています…</p>
   <p id="btnwrap" hidden><a class="btn" id="btn" href="#">チャットを開く</a></p>
-  <p class="note">チャット ID は移動のためだけに使い、このページに保存はしません。</p>
+  <p class="note">チャット ID はこのページに保存しません。</p>
 </main>
 <script>
+  var MAIN = 'fdcd27bb-6937-4f75-a64e-390387d5036b';
   var t = new URLSearchParams(location.search).get('t') || '';
   var ok = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t);
+  var target = ok ? t : MAIN;
   if (!ok) {
-    document.getElementById('msg').textContent = '対象のチャットが指定されていません';
-  } else {
-    var url = 'hatch://thread/' + t;
-    var btn = document.getElementById('btn');
-    btn.href = url;
-    document.getElementById('btnwrap').hidden = false;
-    setTimeout(function () { location.replace(url); }, 600);
+    document.getElementById('msg').textContent = 'メインチャットを開いています…';
+    document.getElementById('btn').textContent = 'メインチャットを開く';
   }
+  var url = 'hatch://thread/' + target;
+  var btn = document.getElementById('btn');
+  btn.href = url;
+  document.getElementById('btnwrap').hidden = false;
+  setTimeout(function () { location.replace(url); }, 600);
 </script>
 </body>
 </html>
